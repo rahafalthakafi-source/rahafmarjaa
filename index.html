@@ -6,8 +6,8 @@
 <title>مرجع</title>
 <meta name="claude:search" content="«مرجع» موقع عربي للأنظمة السعودية في التجارة والشركات والعمل والمنافسات والمشتريات الحكومية مع لوائحها التنفيذية. يبحث فيه الزائر بكلمة فتظهر المواد نفسها، ويقرأ المادة ويحفظها في مجلدات، ويسأل عن أقرب المواد لسؤاله، ويلعب تحدياً يومياً. بخلفية بنية داكنة وشعار كتاب ثلاثي الأبعاد وبطاقات زجاجية وخط زمني للتحديثات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link id="fontlink" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
-<script>(function(){var F={almarai:'Almarai:wght@400;700;800',naskh:'Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700',tajawal:'Tajawal:wght@400;500;700;800',kufi:'Noto+Kufi+Arabic:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600',plex:'IBM+Plex+Sans+Arabic:wght@400;500;600;700'};var f;try{f=JSON.parse(localStorage.getItem('marjaa-font'))}catch(e){}if(!F[f])f='almarai';document.documentElement.dataset.font=f;if(f!=='almarai')document.getElementById('fontlink').href='https://fonts.googleapis.com/css2?family='+F[f]+'&display=swap';window.__FONTS=F})()</script>
+<link id="fontlink" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var F={almarai:'Almarai:wght@400;700;800',naskh:'Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700',tajawal:'Tajawal:wght@400;500;700;800',kufi:'Noto+Kufi+Arabic:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600',plex:'IBM+Plex+Sans+Arabic:wght@400;500;600;700'};var f;try{f=JSON.parse(localStorage.getItem('marjaa-font2'))}catch(e){}if(!F[f])f='plex';document.documentElement.dataset.font=f;if(f!=='plex')document.getElementById('fontlink').href='https://fonts.googleapis.com/css2?family='+F[f]+'&display=swap';window.__FONTS=F})()</script>
 <style>
 /* VOICE: warm, playful but trustworthy; a personal legal library that feels alive.
    IDEA: a leather-bound law register glowing in lamplight: a floating 3D book with a caramel ribbon, glass index tiles, a road of milestones.
@@ -168,11 +168,11 @@ mark{background:color-mix(in srgb,var(--car) 35%,transparent);color:inherit;bord
 .rv.in{opacity:1;transform:none}
 
 /* font sets */
-:root,:root[data-font=almarai]{--fh:"Almarai",Tahoma,sans-serif;--fb:"Almarai",Tahoma,sans-serif}
+:root[data-font=almarai]{--fh:"Almarai",Tahoma,sans-serif;--fb:"Almarai",Tahoma,sans-serif}
 :root[data-font=naskh]{--fh:"Amiri","Noto Naskh Arabic",serif;--fb:"Noto Naskh Arabic","Amiri",serif}
 :root[data-font=tajawal]{--fh:"Tajawal",Tahoma,sans-serif;--fb:"Tajawal",Tahoma,sans-serif}
 :root[data-font=kufi]{--fh:"Noto Kufi Arabic",sans-serif;--fb:"IBM Plex Sans Arabic",Tahoma,sans-serif}
-:root[data-font=plex]{--fh:"IBM Plex Sans Arabic",Tahoma,sans-serif;--fb:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+:root,:root[data-font=plex]{--fh:"IBM Plex Sans Arabic",Tahoma,sans-serif;--fb:"IBM Plex Sans Arabic",Tahoma,sans-serif}
 :root[data-font=naskh] h1,:root[data-font=naskh] h2{letter-spacing:0;font-weight:700}
 .palpop .fnt{font-size:16px;justify-content:space-between}
 .palpop .fnt small{font:500 11px var(--fb);opacity:.7}
@@ -204,6 +204,34 @@ a:hover .arr,button:hover .arr{transform:translateX(-6px)}
 .dyk .in{animation:dykIn .6s var(--ease)}
 @keyframes dykIn{from{opacity:0;transform:translateY(8px)}}
 
+
+/* mobile layout */
+.pal{flex:none}
+@media(max-width:640px){
+ .bar .wrap{flex-wrap:wrap;gap:8px 10px;min-height:0;padding-top:8px}
+ .brand b{display:inline;font-size:21px}.brand svg{width:28px;height:28px}
+ .brand{order:0;margin-inline-end:auto}
+ .acc{order:1;min-height:36px;padding:4px 12px;font-size:13px;max-width:130px}
+ .pal{order:2}.palbtn{width:38px;height:38px}
+ .toggle{order:3;width:48px;height:28px}.toggle i{width:20px;height:20px}:root[data-theme=light] .toggle i{inset-inline-start:23px}
+ .tabs{order:4;flex:1 0 100%;margin:0 -16px;padding:0 10px;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+ .tab{font-size:14px;padding:8px 11px;min-height:40px}
+ .tab::after{bottom:4px}
+ .emblem{width:min(150px,40vw)}
+ .stats{gap:8px;margin:6px 0 18px}
+ .stat{min-width:0;flex:1 1 28%;padding:9px 8px}
+ .fab{bottom:14px;inset-inline-end:12px;gap:8px}
+ .fab button{width:44px;height:44px;font-size:18px}
+ body{padding-bottom:64px}
+ .daily{padding:18px;padding-inline-end:46px}
+ .rhead,.rbody,.rfoot{padding-inline:16px}
+ .rbody .txt{font-size:17px}
+ .rfoot .btn{flex:1 1 auto;padding-inline:10px}
+ body:not([data-view=home]) .emblem,body:not([data-view=home]) .stats,body:not([data-view=home]) .dyk{display:none!important}
+ body:not([data-view=home]) .hero{padding-top:12px}
+ body:not([data-view=home]) .hero h1,body:not([data-view=home]) .hero .lead{display:none}
+ .hero h1{font-size:clamp(26px,8vw,34px)}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .wrap{padding-block:28px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
@@ -534,7 +562,7 @@ function logSearch(q){const s=LS.get('recent',[]).filter(x=>x!==q);s.unshift(q);
 
 // ---------- views
 let view='home',curLaw=null;
-function showView(v){view=v;const el=$('#v-'+v);if(el){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}['home','laws','law','saved','ai','about','admin'].forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',(t.dataset.v===v||(v==='law'&&t.dataset.v==='laws'))?'page':'false'));$('#cover').hidden=!(v==='home'||v==='laws');}
+function showView(v){view=v;document.body.dataset.view=v;const el=$('#v-'+v);if(el){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}['home','laws','law','saved','ai','about','admin'].forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',(t.dataset.v===v||(v==='law'&&t.dataset.v==='laws'))?'page':'false'));$('#cover').hidden=!(v==='home'||v==='laws');}
 function route(){const h=location.hash.slice(1)||'home';
  if(h.startsWith('law-')&&BY[h.slice(4)]){curLaw=h.slice(4);renderLaw();showView('law')}
  else if(h.startsWith('a-')){const m=h.match(/^a-([a-z0-9]+)-(\d+)$/);if(m&&ART[m[1]]){openArt(m[1],+m[2],true)}if(view==='home')renderHome(),showView('home')}
@@ -656,8 +684,8 @@ function localAsk(q){const chat=$('#chat');const me=document.createElement('div'
 
 
 // ---------- v3 extras
-const FONTS=[['almarai','المراعي','رسمي حكومي','Almarai'],['naskh','نسخ كلاسيكي','كخط الكتب','Amiri'],['tajawal','تجوال','عصري','Tajawal'],['plex','بلكس','واضح للقراءة','IBM Plex Sans Arabic'],['kufi','كوفي','السابق','Noto Kufi Arabic']];
-function setFont(k){const F=window.__FONTS||{};if(!F[k])return;document.documentElement.dataset.font=k;LS.set('font',k);loadFont(k)}
+const FONTS=[['plex','بلكس','واضح للقراءة','IBM Plex Sans Arabic'],['almarai','المراعي','رسمي حكومي','Almarai'],['naskh','نسخ كلاسيكي','كخط الكتب','Amiri'],['tajawal','تجوال','عصري','Tajawal'],['kufi','كوفي','السابق','Noto Kufi Arabic']];
+function setFont(k){const F=window.__FONTS||{};if(!F[k])return;document.documentElement.dataset.font=k;LS.set('font2',k);loadFont(k)}
 function loadFont(k){const F=window.__FONTS||{};if(!F[k]||document.getElementById('fl-'+k))return;const l=document.createElement('link');l.rel='stylesheet';l.id='fl-'+k;l.href='https://fonts.googleapis.com/css2?family='+F[k]+'&display=swap';document.head.appendChild(l)}
 const PALS=[['brown','بني وبيج','linear-gradient(135deg,#f6ead8,#c96a2c)'],['navy','كحلي وذهبي','linear-gradient(135deg,#1f3a68,#e3c77c)'],['olive','زيتي','linear-gradient(135deg,#f1f3dc,#7d8f45)'],['burgundy','عنابي','linear-gradient(135deg,#fbe9e6,#9b3445)'],['slate','رمادي هادئ','linear-gradient(135deg,#f2f5f8,#4a6a8a)']];
 {const pp=LS.get('palette',document.documentElement.dataset.palette||'brown');document.documentElement.dataset.palette=pp;
