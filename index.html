@@ -205,6 +205,55 @@ a:hover .arr,button:hover .arr{transform:translateX(-6px)}
 @keyframes dykIn{from{opacity:0;transform:translateY(8px)}}
 
 
+/* ===== 3D layer ===== */
+.cubes{position:absolute;inset:0;pointer-events:none;overflow:hidden;perspective:900px;z-index:0}
+.hero>.wrap{position:relative;z-index:1}
+.cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:cspin var(--d) linear infinite,cdrift 7s ease-in-out infinite alternate;opacity:.6}
+.cube i{position:absolute;inset:0;border:1.5px solid color-mix(in srgb,var(--car) 75%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--car2) 22%,transparent),color-mix(in srgb,var(--car) 6%,transparent));border-radius:5px}
+.cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.cube.c1{--s:46px;--d:22s;top:14%;left:7%}
+.cube.c2{--s:30px;--d:17s;top:58%;right:9%;animation-direction:reverse,alternate}
+.cube.c3{--s:22px;--d:13s;top:24%;right:20%}
+.cube.c4{--s:36px;--d:26s;bottom:10%;left:18%;animation-direction:reverse,alternate}
+@keyframes cspin{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(360deg) rotateY(720deg)}}
+@keyframes cdrift{from{translate:0 0}to{translate:0 -28px}}
+@media(max-width:640px){.cube.c1{--s:28px;top:6%;left:5%}.cube.c2{--s:20px;top:30%;right:6%}.cube.c3{display:none}.cube.c4{--s:22px;bottom:auto;top:44%;left:8%}}
+/* 3D reveals */
+.grid,.tl,.stats{perspective:1200px}
+.lawcard.rv{transform:perspective(900px) rotateX(24deg) translateY(36px) scale(.95);transform-origin:50% 100%}
+.grid>.rv:nth-child(3n+2){transition-delay:.08s!important}.grid>.rv:nth-child(3n+3){transition-delay:.16s!important}
+.stop.rv{transform:perspective(900px) rotateY(-26deg) translateX(-30px);transform-origin:100% 50%}
+.lawcard.rv.in,.stop.rv.in{transform:none}
+.stat{animation:sflip 1s var(--ease) both;transform-origin:50% 0}
+.stat:nth-child(2){animation-delay:.1s}.stat:nth-child(3){animation-delay:.2s}.stat:nth-child(4){animation-delay:.3s}.stat:nth-child(5){animation-delay:.4s}
+@keyframes sflip{from{opacity:0;transform:perspective(600px) rotateX(-95deg)}}
+.view{animation:vin3 .6s var(--ease)}
+@keyframes vin3{from{opacity:0;transform:perspective(1400px) rotateX(7deg) translateY(22px);transform-origin:50% 0}}
+.dyk{perspective:900px}
+.dyk .in{animation:dykFlip .75s var(--ease);transform-origin:50% 0}
+@keyframes dykFlip{from{opacity:0;transform:rotateX(-80deg)}}
+/* tilt + glare (mouse) */
+.tilting{transition:transform .12s linear!important;background-image:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgb(255 255 255/.11),transparent 55%)!important;z-index:2;position:relative}
+.lawcard:hover{transform:none}
+/* extruded icon cubes */
+.lawcard .ic{transform:perspective(300px) rotateX(14deg) rotateY(-20deg);box-shadow:1px 1px 0 var(--car),2px 2px 0 var(--car),3px 3px 0 color-mix(in srgb,var(--car) 80%,#000),4px 4px 0 color-mix(in srgb,var(--car) 70%,#000),5px 6px 14px rgb(0 0 0/.35);transition:transform .6s var(--ease)}
+.lawcard:hover .ic,.lawcard:focus-visible .ic{transform:perspective(300px) rotateX(-8deg) rotateY(22deg) translateZ(14px)}
+/* keycap buttons */
+.btn:not(.ghost){box-shadow:0 4px 0 color-mix(in srgb,var(--car) 60%,#000),0 8px 18px rgb(0 0 0/.25)}
+.btn:not(.ghost):active{transform:translateY(3px)!important;box-shadow:0 1px 0 color-mix(in srgb,var(--car) 60%,#000),0 3px 8px rgb(0 0 0/.25)}
+.lawcard:active,.hit:active{transform:perspective(700px) rotateX(5deg) scale(.98)!important}
+/* reader: 3D page turn */
+[dir=rtl] .reader{transform:perspective(1800px) translateX(105%) rotateY(-38deg);transform-origin:100% 50%}
+.open .reader,[dir=rtl] .open .reader{transform:none}
+.rbody{perspective:1200px}
+@keyframes slN{from{opacity:0;transform:rotateY(32deg) translateX(-24px);transform-origin:0 50%}}
+@keyframes slP{from{opacity:0;transform:rotateY(-32deg) translateX(24px);transform-origin:100% 50%}}
+
 /* mobile layout */
 .pal{flex:none}
 @media(max-width:640px){
@@ -324,6 +373,7 @@ footer b{color:var(--ink);font-family:var(--fh)}
 </header>
 
 <section class="hero" id="cover">
+ <div class="cubes" aria-hidden="true"><div class="cube c1"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube c2"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube c3"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube c4"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
  <div class="wrap">
   <div class="emblem" id="emblem" aria-hidden="true"><div class="inner" id="einner">
    <svg viewBox="0 0 240 240">
@@ -669,12 +719,21 @@ ${lawList}`;
 const TIMELINE=[['2025','تعديلات نظام العمل','دخلت حيز التنفيذ في فبراير 2025','ونشرت وزارة الموارد البشرية اللائحة التنفيذية المحدثة وملحقاتها (النماذج وجدول المخالفات).','labor'],['2025','قواعد البنك المركزي للعقوبات المالية المستهدفة','صدرت في 7 ديسمبر 2025','تحدد التزامات المؤسسات المالية في فحص قوائم العقوبات والتجميد ورفعه، ومعها دليل تقييم مخاطر الأعمال (31 ديسمبر 2025).','samatfs'],['2026','نظام المنافسات والمشتريات الجديد','المرسوم الملكي م/76 لعام 1448هـ','يحل محل نظام 1440هـ، ويُعمل به بعد 120 يوماً من نشره في أم القرى.','proc'],['2026','اللائحة التنفيذية للمشتريات','نُشرت في أم القرى 4 ديسمبر 2026','تطبق من تاريخ نفاذ النظام الجديد، وتفصّل أساليب الشراء والضمانات والترسية وفض النزاعات.','procreg'],['2026','نظام المعاملات التجارية','قرار مجلس الوزراء 411 لعام 1448هـ','يُعمل به بعد 180 يوماً من نشره، ويلغي النظام التجاري ونظامي الأوراق التجارية والدفاتر التجارية.','ctl']];
 const CATIC={proc:'م',companies:'ش',trade:'ت',work:'ع',aml:'ب',support:'س'};
 function countUp(){document.querySelectorAll('.stat b[data-c]').forEach(b=>{const n=+b.dataset.c;if(!n||matchMedia('(prefers-reduced-motion: reduce)').matches){b.textContent=isNaN(n)?b.dataset.c:n.toLocaleString('ar-SA');return}const t0=performance.now(),d=1200;const step=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);b.textContent=Math.round(n*e).toLocaleString('ar-SA');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+/* 3D tilt for cards (mouse) */
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const SEL='.lawcard,.daily,.stat,.dyk,.stop,.card,.hit';let cur=null;
+const reset=el=>{el.style.transform='';el.classList.remove('tilting')};
+document.addEventListener('pointermove',e=>{const el=e.target.closest?e.target.closest(SEL):null;if(cur&&cur!==el){reset(cur);cur=null}if(!el||el.closest('.reader,.modal'))return;cur=el;
+ const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const m=(r.width>420||el.classList.contains('stop'))?4:10;
+ el.classList.add('tilting');el.style.transform=`perspective(900px) rotateX(${(-y*m).toFixed(2)}deg) rotateY(${(x*m).toFixed(2)}deg) translateZ(8px)`;
+ el.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');el.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%')},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{if(cur){reset(cur);cur=null}})})();
 const revealIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealIO.unobserve(e.target)}}),{threshold:.12}):null;
 const revealMO=new MutationObserver(()=>{document.querySelectorAll('.rv:not(.in)').forEach(el=>{if(revealIO)revealIO.observe(el);else el.classList.add('in')})});
 revealMO.observe(document.querySelector('main'),{childList:true,subtree:true});
 {const th=LS.get('theme',null);if(th)document.documentElement.dataset.theme=th;else if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme='dark';}
 $('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;LS.set('theme',n)};
-{const em=$('#emblem'),inner=$('#einner');const hero=$('#cover');let tx=0,ty=0,cx=0,cy=0,raf=0;const loop=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;inner.style.transform=`rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)`;raf=(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)?requestAnimationFrame(loop):0};const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};hero.addEventListener('pointermove',e=>{const r=em.getBoundingClientRect();const x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;tx=Math.max(-1,Math.min(1,x))*20;ty=Math.max(-1,Math.min(1,-y))*12;kick()});hero.addEventListener('pointerleave',()=>{tx=0;ty=0;kick()})}
+{const em=$('#emblem'),inner=$('#einner');const hero=$('#cover');let tx=0,ty=0,cx=0,cy=0,raf=0;const loop=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;inner.style.transform=`rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)`;raf=(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)?requestAnimationFrame(loop):0};const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};hero.addEventListener('pointermove',e=>{const r=em.getBoundingClientRect();const x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;tx=Math.max(-1,Math.min(1,x))*20;ty=Math.max(-1,Math.min(1,-y))*12;kick()});hero.addEventListener('pointerleave',()=>{tx=0;ty=0;kick()});if(!matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let gyro=false;addEventListener('deviceorientation',e=>{if(e.gamma==null)return;gyro=true;tx=Math.max(-1,Math.min(1,e.gamma/30))*22;ty=Math.max(-1,Math.min(1,(45-(e.beta||45))/30))*14;kick()},{passive:true});let s=1;setInterval(()=>{if(gyro||document.hidden)return;s=-s;tx=s*16;ty=s*5;kick()},2600)}}
 if(HAS_CLAUDE){$('#aiTab').textContent='المساعد الذكي';$('#aiTitle').textContent='المساعد الذكي';$('#aiSub').textContent='اسأله بأسلوبك، ويبحث لك في نصوص المواد ويجاوبك مع ذكر النظام ورقم المادة.'}
 function localAsk(q){const chat=$('#chat');const me=document.createElement('div');me.className='msg me';me.textContent=q;chat.append(me);
  const r=search(q,'',true);const box=document.createElement('div');box.className='msg';
