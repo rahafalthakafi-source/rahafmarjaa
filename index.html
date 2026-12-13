@@ -127,6 +127,9 @@ mark{background:color-mix(in srgb,var(--car) 35%,transparent);color:inherit;bord
 .arow:hover{border-color:var(--car)}
 .arow b{font-family:var(--fh);font-weight:700}.arow span{display:block;color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .arow.saved{box-shadow:inset -4px 0 0 var(--car)}
+.arow.sub{margin-inline-start:28px;width:calc(100% - 28px);border-style:dashed}
+.arow .tg{display:inline-block;font:700 12px var(--fh);color:var(--car2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-inline-end:8px;vertical-align:middle}
+.prel{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.prel button{all:unset;cursor:pointer;display:block;padding:8px 0;color:var(--car2);font-weight:700}.prel button:hover{text-decoration:underline}
 /* reader */
 .scrim{position:fixed;inset:0;background:rgb(15 9 5/.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(3px)}
 .reader{position:fixed;inset-block:0;inset-inline-start:0;width:min(660px,100%);background:var(--solid);z-index:41;display:flex;flex-direction:column;box-shadow:var(--shadow);transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden}
@@ -454,7 +457,7 @@ footer b{color:var(--ink);font-family:var(--fh)}
 <div class="scrim" id="scrim"></div>
 <aside class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rt">
  <div class="rhead"><button class="x" id="rx" aria-label="إغلاق">×</button><div class="kicker" id="rl"></div><h2 id="rt" style="margin:4px 0 0"></h2><div class="sm mut" id="rc"></div><div class="tools"><button id="fsm" aria-label="تصغير الخط">أ−</button><button id="fbg" aria-label="تكبير الخط">أ+</button><button id="rlink">نسخ الرابط</button><button id="rwa">مشاركة واتساب</button></div></div>
- <div class="rbody"><div class="txt" id="rtext"></div>
+ <div class="rbody"><div class="txt" id="rtext"></div><div class="prel" id="rrel" hidden></div>
   <div class="savebox" id="sbx">
    <label class="sm ui" for="sfold">المجلد</label><select id="sfold" class="field"></select>
    <input id="snewf" class="field" placeholder="أو اكتب اسم مجلد جديد" aria-label="مجلد جديد">
@@ -557,8 +560,8 @@ const renderSavedCount=()=>{const n=Object.keys(store.items).length;$('#savedN')
 
 // ---------- data
 async function loadData(){
- const lr=await fetch('data/laws.json');LAWS=await lr.json();LAWS.forEach(l=>BY[l.key]=l);
- const res=await fetch('data/articles.json');let txt;
+ const lr=await fetch('data/laws.json',{cache:'no-cache'});LAWS=await lr.json();LAWS.forEach(l=>BY[l.key]=l);
+ const res=await fetch('data/articles.json',{cache:'no-cache'});let txt;
  if(res.body&&res.body.getReader){const rd=res.body.getReader();const parts=[];let got=0;const total=3400000;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#prog i').style.width=Math.min(98,got/total*100)+'%'}const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}txt=new TextDecoder().decode(all)}else txt=await res.text();
  ART=JSON.parse(txt);
  for(const l of LAWS){const a=ART[l.key]||[];l.nn=norm(l.name+' '+l.kw);a.forEach((x,i)=>IDX.push({k:l.key,i,nt:norm(x[1]),nx:norm(x[0]+' '+x[2])}))}
@@ -656,14 +659,16 @@ function lawCard(l){return `<button class="lawcard" data-law="${l.key}"><div cla
 function renderLaws(){$('#v-laws').innerHTML=CATS.map(([c,n,d])=>`<div class="cat" id="cat-${c}"><h2>${esc(n)}</h2><p class="sub">${esc(d)}</p><div class="grid">${LAWS.filter(l=>l.cat===c).map(lawCard).join('')}</div></div>`).join('')}
 function renderLaw(){const l=BY[curLaw],a=ART[curLaw]||[];const regs=LAWS.filter(x=>x.parent===curLaw),par=l.parent&&BY[l.parent];
  const chaps=[];a.forEach((x,i)=>{if(x[0]&&(!chaps.length||chaps[chaps.length-1][0]!==x[0]))chaps.push([x[0],i])});
- let lastCh=null;
+ let lastCh=null;const pm=l.pmap&&ART[l.pair]?l.pmap:null,pon=pm&&LS.get('pairOn',true),PA=pm?ART[l.pair]:null;
+ const subRows=n=>pon&&pm[n]?pm[n].map(r=>{const j=r-1,y=PA[j];return y?`<button class="arow sub${store.has(l.pair,j)?' saved':''}" data-a="${l.pair}:${j}" data-n="${esc(norm(y[1]+' '+y[2]))}" data-num=""><b><span class="tg">اللائحة</span>${esc(y[1])}</b><span>${esc(y[2].slice(0,160))}</span></button>`:''}).join(''):'';
  $('#v-law').innerHTML=`<button class="btn ghost small" data-go="laws"><span class="arr back">→</span> كل الأنظمة</button>
  <div class="lawhead" style="margin-top:14px"><div style="flex:1 1 400px"><div class="kicker">${esc(CATS.find(c=>c[0]===l.cat)[1])}</div><h2>${esc(l.name)} ${l.badge?`<span class="badge ${l.badge==='جديد'?'':'old'}">${esc(l.badge)}</span>`:''}</h2><p class="sub">${esc(l.sum)}</p>
   <div class="links">${l.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>
   ${regs.length||par?`<div class="row" style="margin-top:12px">${par?`<button class="btn small ghost" data-law="${par.key}">النظام: ${esc(par.name)}</button>`:''}${regs.map(r=>`<button class="btn small ghost" data-law="${r.key}">📎 ${esc(r.name)}</button>`).join('')}</div>`:''}</div></div>
+ ${pm?`<div class="row" style="margin-bottom:12px"><button class="btn small ${pon?'':'ghost'}" id="pairT" aria-pressed="${!!pon}">${pon?'✓ ':''}عرض مواد اللائحة تحت كل مادة</button><span class="sm mut">الربط وفق ترتيب نسخة جمعية قضاء لمواد النظام ولائحته.</span></div>`:''}
  <form class="sbox" id="lf" style="box-shadow:none;border:1px solid var(--line);margin-bottom:16px"><input id="lq" placeholder="ابحث داخل ${esc(l.name)} أو اكتب رقم المادة" aria-label="بحث داخل النظام"></form>
  <div class="toc">${chaps.length>1?`<nav aria-label="الفهرس">${chaps.map(([c,i])=>`<button data-jump="${i}">${esc(c)}</button>`).join('')}</nav>`:'<div></div>'}
- <div id="alist">${a.map((x,i)=>{let s='';if(x[0]&&x[0]!==lastCh){s+=`<div class="chap" id="ch-${i}">${esc(x[0])}</div>`;lastCh=x[0]}return s+`<button class="arow${store.has(curLaw,i)?' saved':''}" data-a="${curLaw}:${i}" data-n="${esc(norm(x[1]+' '+x[2]))}" data-num="${x[3]}"><b>${esc(x[1])}</b><span>${esc(x[2].slice(0,160))}</span></button>`}).join('')||'<div class="empty">لا توجد مواد.</div>'}</div></div>`;
+ <div id="alist">${a.map((x,i)=>{let s='';if(x[0]&&x[0]!==lastCh){s+=`<div class="chap" id="ch-${i}">${esc(x[0])}</div>`;lastCh=x[0]}return s+`<button class="arow${store.has(curLaw,i)?' saved':''}" data-a="${curLaw}:${i}" data-n="${esc(norm(x[1]+' '+x[2]))}" data-num="${x[3]}"><b>${esc(x[1])}</b><span>${esc(x[2].slice(0,160))}</span></button>`+subRows(x[3])}).join('')||'<div class="empty">لا توجد مواد.</div>'}</div></div>`;
 }
 function filterLaw(){const q=norm($('#lq').value.trim());const num=(q.match(/^\d+$/)||[])[0];document.querySelectorAll('#alist .arow').forEach(r=>{r.hidden=!!q&&(num?r.dataset.num!==num:!q.split(/\s+/).every(t=>r.dataset.n.includes(t)))});document.querySelectorAll('#alist .chap').forEach(c=>c.hidden=!!q)}
 
@@ -682,6 +687,10 @@ let rk=null,ri=0;
 function openArt(k,i,fromHash){if(!ART[k]||!ART[k][i])return;{const t=$('#rtext');t.classList.remove('sl-next','sl-prev');if(document.body.classList.contains('open')&&rk===k&&ri!==i){void t.offsetWidth;t.classList.add(i>ri?'sl-next':'sl-prev')}}rk=k;ri=i;const a=ART[k][i],L=BY[k];
  $('#rl').textContent=L.name;$('#rt').textContent=a[1];$('#rc').textContent=a[0]||'';
  const terms=$('#q').value.trim()?search($('#q').value,'').terms:[];$('#rtext').innerHTML=hl(a[2],terms);
+ {const R=$('#rrel');let h='';const btn=(kk,j,lab)=>ART[kk]&&ART[kk][j]?`<button data-a="${kk}:${j}">${lab} ${esc(ART[kk][j][1])}</button>`:'';
+  if(L.pmap){const n=String(a[3]);const rr=(L.pmap[n]||[]).map(r=>btn(L.pair,r-1,'اللائحة:')).join(''),rf=(L.pref[n]||[]).filter(r=>!(L.pmap[n]||[]).includes(r)).map(r=>btn(L.pair,r-1,'انظر أيضاً من اللائحة:')).join('');if(rr||rf)h='<div class="sm mut ui">مواد اللائحة المرتبطة بهذه المادة</div>'+rr+rf}
+  else{const P=L.parent&&BY[L.parent];if(P&&P.pmap&&P.pair===k){const lk=Object.keys(P.pmap).find(n=>P.pmap[n].includes(a[3]));if(lk)h='<div class="sm mut ui">مادة النظام المرتبطة</div>'+btn(P.key,+lk-1,'النظام:')}}
+  R.innerHTML=h;R.hidden=!h}
  const src=L.links[0];$('#rsrc').href=src[1];$('#rprev').disabled=i<=0;$('#rnext').disabled=i>=ART[k].length-1;
  const s=store.items[store.id(k,i)];$('#rsave').textContent=s?'★ محفوظة في «'+s.folder+'»':'☆ احفظ المادة';$('#sbx').classList.remove('on');
  {const rv=LS.get('viewed',[]).filter(x=>x!==k+':'+i);rv.unshift(k+':'+i);LS.set('viewed',rv.slice(0,8))}$('#rtext').style.fontSize=LS.get('fs',18)+'px';document.body.classList.add('open');$('.rbody').scrollTop=0;if(!fromHash)history.replaceState(null,'','#a-'+k+'-'+i);setTimeout(()=>$('#rx').focus(),30)}
@@ -761,6 +770,7 @@ $('#rlink').onclick=async()=>{try{await navigator.clipboard.writeText(artLink())
 $('#rwa').onclick=()=>{const a=ART[rk][ri];const t=BY[rk].name+' - '+a[1]+'\n'+a[2].slice(0,600)+(a[2].length>600?'…':'')+'\n\nمن موقع مرجع';const u='https://wa.me/?text='+encodeURIComponent(t);const l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.append(l);l.click();l.remove()};
 
 // ---------- events
+document.addEventListener('click',e=>{if(e.target.closest('#pairT')){LS.set('pairOn',!LS.get('pairOn',true));renderLaw()}});
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-a],[data-law],[data-cat],[data-go],[data-s],[data-q],[data-f],[data-jump],.tab,#clr,#more,#nextq,#renf,#delf,#delyes');if(!t)return;
  if(t.classList.contains('tab')){$('#q').value='';go(t.dataset.v);return}
  if(t.dataset.a){const [k,i]=t.dataset.a.split(':');openArt(k,+i);return}
