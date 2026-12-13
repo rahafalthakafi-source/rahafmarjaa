@@ -399,9 +399,9 @@ footer b{color:var(--ink);font-family:var(--fh)}
     <path d="M40 64c26-14 54-14 80 4v40c-26-16-54-16-80-4z" fill="url(#gl)" opacity=".5"/>
    </svg>
   </div></div>
-  <div class="stats" id="stats"><div class="stat"><b>…</b><span>جاري التحميل</span></div></div>
+  <div class="stats" id="stats"><div class="stat"><b>…</b><span>جارٍ التحميل</span></div></div>
   <h1>كل مادة تحتاجها، <em>بكلمة واحدة</em></h1>
-  <p class="lead">أنظمة التجارة والشركات والعمل والمنافسات والمشتريات الحكومية ومكافحة غسل الأموال، ولوائحها التنفيذية. اكتب أي كلمة أو رقم مادة، وتطلع لك المواد نفسها.</p>
+  <p class="lead">أنظمة التجارة والشركات والعمل والمنافسات والمشتريات الحكومية ومكافحة غسل الأموال، ولوائحها التنفيذية. اكتب أي كلمة أو رقم مادة، فتظهر لك المواد نفسها.</p>
   <form class="sbox" id="sf" role="search">
    <input id="q" type="search" placeholder="مثل: فترة التجربة، الضمان النهائي، المادة 77 عمل" aria-label="ابحث في المواد" autocomplete="off">
    <select id="qlaw" aria-label="حصر البحث في نظام"><option value="">كل الأنظمة</option></select>
@@ -422,10 +422,10 @@ footer b{color:var(--ink);font-family:var(--fh)}
   <div class="kicker center">نبذة</div>
   <h2 class="center" style="font-size:clamp(28px,4vw,40px)">مرجع… لأن كل باحث يحتاج مرجعاً</h2>
   <p class="lede center">«مرجع» منصة تجمع الأنظمة السعودية ولوائحها التنفيذية في مكان واحد، وُجدت لتسهّل على الباحث القانوني الوصول إلى النص النظامي بشكل <b>سريع</b> و<b>سلس</b> و<b>موثوق</b>، بدل التنقل بين المواقع والملفات.</p>
-  <p class="big-quote">الفكرة من الاسم نفسه: يصير الموقع <em>مرجعك</em> اللي ترجع له كل مرة</p>
+  <p class="big-quote">الفكرة من الاسم نفسه: يصبح الموقع <em>مرجعك</em> الذي تعود إليه في كل مرة</p>
   <div class="g3" style="margin-bottom:28px">
    <div class="card" style="padding:20px"><h3>سريع</h3><p class="mut" style="margin:6px 0 0">اكتب كلمة أو رقم مادة، وتظهر المواد نفسها مباشرة مع تمييز الكلمة داخل النص.</p></div>
-   <div class="card" style="padding:20px"><h3>سلس</h3><p class="mut" style="margin:6px 0 0">الأنظمة مرتبة حسب المجال، وكل لائحة مربوطة بنظامها، وتقدر تحفظ المواد في مجلدات.</p></div>
+   <div class="card" style="padding:20px"><h3>سلس</h3><p class="mut" style="margin:6px 0 0">الأنظمة مرتبة حسب المجال، وكل لائحة مربوطة بنظامها، ويمكنك حفظ المواد في مجلدات.</p></div>
    <div class="card" style="padding:20px"><h3>موثوق</h3><p class="mut" style="margin:6px 0 0">النصوص منقولة من المصادر الرسمية، ولكل مادة رابط لمصدرها الرسمي للرجوع إليه.</p></div>
   </div>
   <div class="kicker">من نحن</div>
@@ -444,10 +444,10 @@ footer b{color:var(--ink);font-family:var(--fh)}
  </div></section>
  <section id="v-ai" hidden>
   <h2 id="aiTitle">اسأل مرجع</h2>
-  <p class="sub" id="aiSub">اكتب سؤالك بأسلوبك، ويطلع لك أقرب المواد اللي تجاوبه. اضغط على أي مادة لتفتحها.</p>
+  <p class="sub" id="aiSub">اكتب سؤالك بأسلوبك، فتظهر لك أقرب المواد التي تجيب عنه. اضغط على أي مادة لتفتحها.</p>
   <div class="chat" id="chat"></div>
   <form class="ask" id="askf">
-   <textarea id="askq" placeholder="مثال: متى يحق للعامل ترك العمل بدون إشعار؟" aria-label="سؤالك"></textarea>
+   <textarea id="askq" placeholder="مثال: متى يحق للعامل ترك العمل دون إشعار؟" aria-label="سؤالك"></textarea>
    <button class="btn" id="askb">اسأل</button>
   </form>
   <p class="sm mut">للمساعدة في الوصول للمواد، وليس رأياً قانونياً؛ الرجوع دائماً للنص.</p>
@@ -474,24 +474,24 @@ footer b{color:var(--ink);font-family:var(--fh)}
  </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
-<div class="fab"><button class="up" id="upb" aria-label="للأعلى"><span>↑</span></button><button class="sug" id="sugb" hidden aria-label="أرسل مقترحاً" aria-expanded="false" title="عندك اقتراح؟">💡</button></div>
+<div class="fab"><button class="up" id="upb" aria-label="للأعلى"><span>↑</span></button><button class="sug" id="sugb" hidden aria-label="أرسل مقترحاً" aria-expanded="false" title="هل لديك اقتراح؟">💡</button></div>
 <div class="sugp" id="sugp" hidden role="dialog" aria-label="المقترحات">
- <h4>عندك اقتراح؟ 💡</h4>
+ <h4>هل لديك اقتراح؟ 💡</h4>
  <div class="sm" style="color:var(--mut)">نظام ناقص، ميزة تتمناها، أو خطأ لاحظته.</div>
  <textarea class="field" id="sgt" rows="4" maxlength="1900" placeholder="اكتب اقتراحك هنا" aria-label="الاقتراح"></textarea>
  <input class="field" id="sgn" maxlength="80" placeholder="الاسم (اختياري)" aria-label="الاسم">
- <input class="field" id="sgc" maxlength="120" placeholder="إيميل أو حساب للتواصل (اختياري)" aria-label="وسيلة التواصل">
+ <input class="field" id="sgc" maxlength="120" placeholder="بريد إلكتروني أو حساب للتواصل (اختياري)" aria-label="وسيلة التواصل">
  <div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn small" id="sgok">إرسال</button><button class="btn ghost small" id="sgx">إغلاق</button></div>
 </div>
 <div class="mback" id="accm" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="accT">
  <button class="x" id="accx" aria-label="إغلاق">×</button>
  <div id="accOut">
   <h3 id="accT">حسابك في مرجع</h3>
-  <div class="sm" style="color:var(--mut)">احفظ موادك ومجلداتك وارجع لها من أي جهاز.</div>
+  <div class="sm" style="color:var(--mut)">احفظ موادك ومجلداتك وارجع إليها من أي جهاز.</div>
   <div class="mtabs"><button data-m="in" aria-pressed="true">دخول</button><button data-m="up" aria-pressed="false">حساب جديد</button></div>
   <form id="accf">
    <div id="nameRow" hidden><label for="aname">الاسم</label><input class="field" id="aname" autocomplete="name" maxlength="60"></div>
-   <label for="aemail">الإيميل</label><input class="field" id="aemail" type="email" autocomplete="email" required dir="ltr">
+   <label for="aemail">البريد الإلكتروني</label><input class="field" id="aemail" type="email" autocomplete="email" required dir="ltr">
    <label for="apass">كلمة المرور</label><input class="field" id="apass" type="password" autocomplete="current-password" minlength="6" required dir="ltr">
    <div class="merr" id="aerr" role="alert"></div>
    <div class="row"><button class="btn" id="asub" type="submit">دخول</button><button class="linkb" type="button" id="aforgot">نسيت كلمة المرور؟</button></div>
@@ -551,7 +551,7 @@ const store={r:null,items:{},folders:['عام'],mode:'local',
  id(k,i){return 's-'+k+'-'+i},
  has(k,i){return !!this.items[this.id(k,i)]},
  async save(k,i,folder,note){const id=this.id(k,i);const v={key:k,idx:i,folder,note:note||'',at:Date.now()};this.items[id]=v;if(!this.folders.includes(folder)){this.folders.push(folder);await this.saveFolders()}
-  LS.set('saved',this.items);if(this.r)try{await this.r.set(id,v)}catch(e){toast('تعذّر الحفظ في الحساب، انحفظت في هذا الجهاز')}},
+  LS.set('saved',this.items);if(this.r)try{await this.r.set(id,v)}catch(e){toast('تعذّر الحفظ في الحساب، فحُفظت في هذا الجهاز')}},
  async remove(k,i){const id=this.id(k,i);delete this.items[id];LS.set('saved',this.items);if(this.r)try{await this.r.del(id)}catch(e){}},
  async saveFolders(){LS.set('folders',this.folders);if(this.r)try{await this.r.setFolders(this.folders)}catch(e){}},
  async renameFolder(a,b){this.folders=this.folders.map(f=>f===a?b:f);for(const id in this.items){const v=this.items[id];if(v.folder===a){v.folder=b;if(this.r)this.r.set(id,v).catch(()=>{})}}LS.set('saved',this.items);await this.saveFolders()},
@@ -567,7 +567,7 @@ async function loadData(){
  for(const l of LAWS){const a=ART[l.key]||[];l.nn=norm(l.name+' '+l.kw);a.forEach((x,i)=>IDX.push({k:l.key,i,nt:norm(x[1]),nx:norm(x[0]+' '+x[2])}))}
  ready=true;$('#prog').hidden=true;
  const nArt=IDX.length,nLaw=LAWS.filter(l=>l.kind==='law').length,nReg=LAWS.length-nLaw;
- $('#stats').innerHTML=[[nLaw,'نظاماً'],[nReg,'لائحة'],[nArt,'مادة'],[streakDays(),'يوم متتالي معك'],['∞','بحث بلا تعب']].map(([n,l])=>`<div class="stat"><b data-c="${n}">${n}</b><span>${l}</span></div>`).join('');countUp();
+ $('#stats').innerHTML=[[nLaw,'نظاماً'],[nReg,'لائحة'],[nArt,'مادة'],[streakDays(),'يوماً متتالياً معك'],['∞','بحث بلا تعب']].map(([n,l])=>`<div class="stat"><b data-c="${n}">${n}</b><span>${l}</span></div>`).join('');countUp();
  $('#qlaw').insertAdjacentHTML('beforeend',CATS.map(([c,n])=>`<optgroup label="${esc(n)}">${LAWS.filter(l=>l.cat===c).map(l=>`<option value="${l.key}">${esc(l.name)}</option>`).join('')}</optgroup>`).join(''));
  route();
 }
@@ -601,12 +601,12 @@ let lastQ='',shown=40;
 function renderResults(){
  const q=$('#q').value.trim(),law=$('#qlaw').value;const el=$('#v-results');
  if(!q){el.hidden=true;showView(view);return}
- if(!ready){el.hidden=false;el.innerHTML='<p class="mut">لحظة، تتحمّل المواد…</p>';return}
+ if(!ready){el.hidden=false;el.innerHTML='<p class="mut">لحظة، جارٍ تحميل المواد…</p>';return}
  ['home','laws','law','saved','ai','about'].forEach(v=>$('#v-'+v).hidden=true);el.hidden=false;
  const r=search(q,law);if(q!==lastQ){shown=40;lastQ=q;logSearch(q)}
  let h=`<div class="row" style="justify-content:space-between"><h2>نتائج «${esc(q)}»</h2><button class="btn ghost small" id="clr">مسح البحث</button></div><p class="sub">${r.hits.length?r.hits.length.toLocaleString('ar-SA')+' مادة'+(law?' في '+esc(BY[law].name):''):''}</p>`;
  if(r.laws.length)h+=`<div class="lawhits">${r.laws.slice(0,6).map(l=>`<button class="btn ghost small" data-law="${l.key}">📘 ${esc(l.name)}</button>`).join('')}</div>`;
- if(!r.hits.length)h+=`<div class="empty">ما لقيت مواد فيها هالكلمة. جرّب كلمة أقصر، أو اسأل <button class="btn small" data-go="ai">المساعد الذكي</button></div>`;
+ if(!r.hits.length)h+=`<div class="empty">لم أجد مواد تتضمن هذه الكلمة. جرّب كلمة أقصر، أو اسأل <button class="btn small" data-go="ai">المساعد الذكي</button></div>`;
  h+='<div class="hits">'+r.hits.slice(0,shown).map(x=>{const a=ART[x.k][x.i],L=BY[x.k];return `<button class="hit" data-a="${x.k}:${x.i}"><div class="l">${esc(L.name)}${L.badge?` <span class="badge ${L.badge==='جديد'?'':'old'}">${esc(L.badge)}</span>`:''}${a[0]?' · '+esc(a[0]):''}</div><div class="t">${hl(a[1],r.terms)}${store.has(x.k,x.i)?' <span class="badge">محفوظة</span>':''}</div><p>${hl(snippet(a[2],r.terms),r.terms)}</p></button>`}).join('')+'</div>';
  if(r.hits.length>shown)h+=`<div style="text-align:center;margin-top:14px"><button class="btn" id="more">عرض المزيد</button></div>`;
  el.innerHTML=h;
@@ -640,16 +640,16 @@ function renderHome(){
  const recent=LS.get('recent',[]);const st=streakDays();
  $('#v-home').innerHTML=`<div class="home">
   <div class="daily"><div class="kicker">✦ مادة اليوم</div><h3>${esc(da[1])} · ${esc(BY[dk].name)}</h3><div class="art">${esc(da[2])}</div><div class="row"><button class="btn small" data-a="${dk}:${di}">افتح المادة</button><span class="sm mut">تتغير كل يوم</span></div></div>
-  <div class="daily quiz" id="quiz"><div class="kicker">✦ تحدي سريع: من أي نظام هذي المادة؟</div><p class="sm" style="margin:8px 0">${esc(qtext)}</p>
+  <div class="daily quiz" id="quiz"><div class="kicker">✦ تحدٍّ سريع: من أي نظام هذه المادة؟</div><p class="sm" style="margin:8px 0">${esc(qtext)}</p>
    ${quiz.opts.map(k=>`<button class="opt ${quiz.done?(k===quiz.k?'right':(k===quiz.pick?'wrong':'')):''}" data-q="${k}" ${quiz.done?'disabled':''}>${esc(BY[k].name)}</button>`).join('')}
-   <div class="row" style="margin-top:10px;justify-content:space-between"><span class="sm mut">نتيجتك: ${sc.r} من ${sc.t}</span>${quiz.done?`<span class="row"><button class="btn small ghost" data-a="${quiz.k}:${quiz.i}">افتحها</button><button class="btn small" id="nextq">سؤال ثاني</button></span>`:''}</div>
+   <div class="row" style="margin-top:10px;justify-content:space-between"><span class="sm mut">نتيجتك: ${sc.r} من ${sc.t}</span>${quiz.done?`<span class="row"><button class="btn small ghost" data-a="${quiz.k}:${quiz.i}">افتحها</button><button class="btn small" id="nextq">سؤال آخر</button></span>`:''}</div>
    <div class="sm mut" style="margin-top:8px">سلسلة الأيام: ${st} ${st===1?'يوم':'أيام'}</div><div class="streak">${Array.from({length:7},(_,i)=>`<span class="${i<Math.min(st,7)?'on':''}"></span>`).join('')}</div>
   </div></div>
  ${recent.length?`<h3 style="margin-bottom:8px">آخر بحوثك</h3><div class="row" style="margin-bottom:24px">${recent.map(r=>`<button class="btn ghost small" data-s="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}
 ${(()=>{const v=LS.get('viewed',[]).filter(id=>{const [k,i]=id.split(':');return ART[k]&&ART[k][+i]}).slice(0,4);return v.length?`<h3 style="margin-bottom:10px">آخر ما قرأت</h3><div class="grid" style="margin-bottom:34px">${v.map(id=>{const [k,i]=id.split(':');const a=ART[k][+i];return `<button class="hit" data-a="${k}:${i}"><div class="l">${esc(BY[k].name)}</div><div class="t">${esc(a[1])}</div></button>`}).join('')}</div>`:''})()}
- <h2 class="center rv">آخر التحديثات</h2><p class="sub center rv">محطات مهمة في الأنظمة اللي تهمك</p>
+ <h2 class="center rv">آخر التحديثات</h2><p class="sub center rv">محطات مهمة في الأنظمة التي تهمك</p>
  <div class="tl"><div class="rail"><i class="fill"></i></div>${TIMELINE.map(([y,t,g,p,k])=>`<div class="stop rv"><div class="dot">${esc(y)}</div><h3>${esc(t)}</h3><div class="tag">${esc(g)}</div><p>${esc(p)}</p>${k?`<button class="btn small ghost" data-law="${k}" style="margin-top:10px">افتح النظام <span class="arr">←</span></button>`:''}</div>`).join('')}</div>
- <h2 class="rv">الأقسام</h2><p class="sub rv">اختر القسم وشوف أنظمته ولوائحه.</p>
+ <h2 class="rv">الأقسام</h2><p class="sub rv">اختر القسم واطّلع على أنظمته ولوائحه.</p>
  <div class="grid">${CATS.map(([c,n,d])=>{const ls=LAWS.filter(l=>l.cat===c);return `<button class="lawcard rv" data-cat="${c}"><span class="ic">${CATIC[c]}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><span class="sm mut">${ls.length} نظام ولائحة · ${ls.reduce((s,l)=>s+l.count,0).toLocaleString('ar-SA')} مادة</span></button>`}).join('')}</div>
  <h2 style="margin-top:44px" class="rv">مكتبة جمعية قضاء</h2><p class="sub">نسخ PDF من الجمعية العلمية القضائية السعودية، مع ربط اللوائح بالمواد وفهارس موضوعية.</p>
  <div class="grid">${QADHA.map(([n,p])=>`<a class="lawcard rv" style="text-decoration:none;color:inherit" href="https://qadha.org.sa/${encodeURI(p)}" target="_blank" rel="noopener"><h3>${esc(n)}</h3><span class="sm" style="color:var(--car2)">فتح الملف PDF <span class="arr">←</span></span></a>`).join('')}
@@ -675,11 +675,11 @@ function filterLaw(){const q=norm($('#lq').value.trim());const num=(q.match(/^\d
 let curFolder='__all';
 function renderSaved(){const items=Object.values(store.items).sort((a,b)=>b.at-a.at);const counts={};items.forEach(v=>counts[v.folder]=(counts[v.folder]||0)+1);
  const list=items.filter(v=>curFolder==='__all'||v.folder===curFolder).filter(v=>ART[v.key]&&ART[v.key][v.idx]);
- $('#v-saved').innerHTML=`<h2>محفوظاتي</h2><p class="sub">${store.mode==='cloud'?'محفوظة في حسابك، وتلقينها من أي جهاز.':'محفوظة في هذا الجهاز والمتصفح، وتبقى حتى لو قفلت الموقع.'}</p>
+ $('#v-saved').innerHTML=`<h2>محفوظاتي</h2><p class="sub">${store.mode==='cloud'?'محفوظة في حسابك، وتجدها من أي جهاز.':'محفوظة في هذا الجهاز والمتصفح، وتبقى حتى لو أغلقت الموقع.'}</p>
  <div class="saved-wrap"><div><div class="folders"><button class="folder" data-f="__all" aria-pressed="${curFolder==='__all'}"><span>الكل</span><span>${items.length}</span></button>${store.folders.map(f=>`<button class="folder" data-f="${esc(f)}" aria-pressed="${curFolder===f}"><span>📁 ${esc(f)}</span><span>${counts[f]||0}</span></button>`).join('')}</div>
   <form class="row" id="nf" style="margin-top:10px"><input id="nfn" placeholder="مجلد جديد" aria-label="اسم المجلد الجديد" style="flex:1;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 10px;min-height:44px"><button class="btn small">إضافة</button></form>
-  ${curFolder!=='__all'?`<div class="row" style="margin-top:10px"><button class="btn small ghost" id="renf">إعادة تسمية</button><button class="btn small ghost" id="delf">حذف المجلد</button></div><form id="renform" hidden class="row" style="margin-top:8px"><input id="renv" value="${esc(curFolder)}" aria-label="الاسم الجديد" style="flex:1;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 10px;min-height:44px"><button class="btn small">حفظ</button></form><div id="delconf" hidden class="note">المواد اللي فيه تنتقل لمجلد «${esc(store.folders.find(f=>f!==curFolder)||'عام')}». <button class="btn small" id="delyes">تأكيد الحذف</button></div>`:''}</div>
- <div class="hits">${list.length?list.map(v=>{const a=ART[v.key][v.idx];return `<button class="hit" data-a="${v.key}:${v.idx}"><div class="l">${esc(BY[v.key].name)} · 📁 ${esc(v.folder)}</div><div class="t">${esc(a[1])}</div><p>${esc(a[2].slice(0,200))}${a[2].length>200?'…':''}</p>${v.note?`<div class="note">✎ ${esc(v.note)}</div>`:''}</button>`}).join(''):`<div class="empty">ما فيه مواد محفوظة هنا بعد. افتح أي مادة واضغط «احفظ المادة».</div>`}</div></div>`;
+  ${curFolder!=='__all'?`<div class="row" style="margin-top:10px"><button class="btn small ghost" id="renf">إعادة تسمية</button><button class="btn small ghost" id="delf">حذف المجلد</button></div><form id="renform" hidden class="row" style="margin-top:8px"><input id="renv" value="${esc(curFolder)}" aria-label="الاسم الجديد" style="flex:1;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 10px;min-height:44px"><button class="btn small">حفظ</button></form><div id="delconf" hidden class="note">تنتقل المواد التي فيه إلى مجلد «${esc(store.folders.find(f=>f!==curFolder)||'عام')}». <button class="btn small" id="delyes">تأكيد الحذف</button></div>`:''}</div>
+ <div class="hits">${list.length?list.map(v=>{const a=ART[v.key][v.idx];return `<button class="hit" data-a="${v.key}:${v.idx}"><div class="l">${esc(BY[v.key].name)} · 📁 ${esc(v.folder)}</div><div class="t">${esc(a[1])}</div><p>${esc(a[2].slice(0,200))}${a[2].length>200?'…':''}</p>${v.note?`<div class="note">✎ ${esc(v.note)}</div>`:''}</button>`}).join(''):`<div class="empty">لا توجد مواد محفوظة هنا بعد. افتح أي مادة واضغط «احفظ المادة».</div>`}</div></div>`;
 }
 
 // ---------- reader
@@ -699,7 +699,7 @@ function openSave(){const s=store.items[store.id(rk,ri)];$('#sfold').innerHTML=s
 
 // ---------- AI
 let sample=null,busy=false;const convo=[];
-async function ask(q){if(busy||!q.trim())return;if(!ready){toast('لحظة، تتحمّل المواد');return}
+async function ask(q){if(busy||!q.trim())return;if(!ready){toast('لحظة، جارٍ تحميل المواد');return}
  if(!sample&&HAS_CLAUDE){try{sample=await claude.use('sample')}catch(e){}}
  if(!sample){localAsk(q);return}
  busy=true;$('#askb').disabled=true;const chat=$('#chat');
@@ -718,9 +718,9 @@ ${lawList}`;
  convo.push({role:'user',content:q});
  const msgs=[{role:'user',content:sys+'\n\nسؤال المستخدم: '+convo[0].content}].concat(convo.slice(1));
  try{const r=await sample(msgs,{tools,cache:false,modelTier:'default',onText:({text})=>{box.textContent=text.replace(/\*\*/g,'')}});
-  const ans=(r.text||'').replace(/\*\*/g,'').trim();box.textContent=ans||'ما قدرت أطلع إجابة، جرّب صياغة ثانية.';convo.push({role:'assistant',content:ans||'…'});
-  if(cited.size){const c=document.createElement('div');c.className='cites';c.innerHTML='<span class="sm mut ui">المواد اللي رجع لها:</span>'+[...cited.keys()].slice(0,10).map(id=>{const [k,i]=id.split(':');return `<button data-a="${k}:${i}">${esc(ART[k][+i][1])} · ${esc(BY[k].name)}</button>`}).join('');box.append(c)}
- }catch(e){convo.pop();box.textContent=e&&e.code==='not_granted'?'ما تم السماح للمساعد. اضغط «اسأل» مرة ثانية ووافق على الطلب.':(e&&e.code==='rate_limited'?'كثرت الأسئلة، انتظر دقيقة وجرّب.':'صار خطأ، جرّب مرة ثانية.')}
+  const ans=(r.text||'').replace(/\*\*/g,'').trim();box.textContent=ans||'تعذّر الوصول إلى إجابة، جرّب صياغة أخرى.';convo.push({role:'assistant',content:ans||'…'});
+  if(cited.size){const c=document.createElement('div');c.className='cites';c.innerHTML='<span class="sm mut ui">المواد التي رجع إليها:</span>'+[...cited.keys()].slice(0,10).map(id=>{const [k,i]=id.split(':');return `<button data-a="${k}:${i}">${esc(ART[k][+i][1])} · ${esc(BY[k].name)}</button>`}).join('');box.append(c)}
+ }catch(e){convo.pop();box.textContent=e&&e.code==='not_granted'?'لم يُسمح للمساعد بعد. اضغط «اسأل» مرة أخرى ووافق على الطلب.':(e&&e.code==='rate_limited'?'كثرت الأسئلة، انتظر دقيقة ثم حاول مجدداً.':'حدث خطأ، حاول مرة أخرى.')}
  busy=false;$('#askb').disabled=false;$('#askq').value='';box.scrollIntoView({block:'nearest'})}
 
 
@@ -743,10 +743,10 @@ revealMO.observe(document.querySelector('main'),{childList:true,subtree:true});
 {const th=LS.get('theme',null);if(th)document.documentElement.dataset.theme=th;else if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme='dark';}
 $('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;LS.set('theme',n)};
 {const em=$('#emblem'),inner=$('#einner');const hero=$('#cover');let tx=0,ty=0,cx=0,cy=0,raf=0;const loop=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;inner.style.transform=`rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)`;raf=(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)?requestAnimationFrame(loop):0};const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};hero.addEventListener('pointermove',e=>{const r=em.getBoundingClientRect();const x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;tx=Math.max(-1,Math.min(1,x))*20;ty=Math.max(-1,Math.min(1,-y))*12;kick()});hero.addEventListener('pointerleave',()=>{tx=0;ty=0;kick()});if(!matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let gyro=false;addEventListener('deviceorientation',e=>{if(e.gamma==null)return;gyro=true;tx=Math.max(-1,Math.min(1,e.gamma/30))*22;ty=Math.max(-1,Math.min(1,(45-(e.beta||45))/30))*14;kick()},{passive:true});let s=1;setInterval(()=>{if(gyro||document.hidden)return;s=-s;tx=s*16;ty=s*5;kick()},2600)}}
-if(HAS_CLAUDE){$('#aiTab').textContent='المساعد الذكي';$('#aiTitle').textContent='المساعد الذكي';$('#aiSub').textContent='اسأله بأسلوبك، ويبحث لك في نصوص المواد ويجاوبك مع ذكر النظام ورقم المادة.'}
+if(HAS_CLAUDE){$('#aiTab').textContent='المساعد الذكي';$('#aiTitle').textContent='المساعد الذكي';$('#aiSub').textContent='اسأله بأسلوبك، فيبحث في نصوص المواد ويجيبك مع ذكر النظام ورقم المادة.'}
 function localAsk(q){const chat=$('#chat');const me=document.createElement('div');me.className='msg me';me.textContent=q;chat.append(me);
  const r=search(q,'',true);const box=document.createElement('div');box.className='msg';
- if(!r.hits.length){box.textContent='ما لقيت مواد قريبة من سؤالك. جرّب كلمات ثانية، مثل اسم الحق أو الإجراء اللي تبحث عنه.'}
+ if(!r.hits.length){box.textContent='لم أجد مواد قريبة من سؤالك. جرّب كلمات أخرى، مثل اسم الحق أو الإجراء الذي تبحث عنه.'}
  else{box.innerHTML='<div class="kicker">أقرب المواد لسؤالك</div>'+r.hits.slice(0,5).map(x=>{const a=ART[x.k][x.i];return `<button class="hit" style="margin-top:10px" data-a="${x.k}:${x.i}"><div class="l">${esc(BY[x.k].name)}${BY[x.k].badge?' · '+esc(BY[x.k].badge):''}</div><div class="t">${esc(a[1])}</div><p>${hl(snippet(a[2],r.terms),r.terms)}</p></button>`}).join('')}
  chat.append(box);$('#askq').value='';box.scrollIntoView({block:'nearest',behavior:'smooth'})}
 
@@ -759,14 +759,14 @@ const PALS=[['brown','بني وبيج','linear-gradient(135deg,#f6ead8,#c96a2c)'
 {const pp=LS.get('palette',document.documentElement.dataset.palette||'brown');document.documentElement.dataset.palette=pp;
  const pop=$('#palpop');const draw=()=>{const cur=document.documentElement.dataset.palette;const cf=document.documentElement.dataset.font;pop.innerHTML='<div class="sm mut" style="padding:0 8px 6px">ألوان الموقع</div>'+PALS.map(([k,n,g])=>`<button role="menuitemradio" data-pal="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${g}"></span>${n}</button>`).join('')+'<hr><div class="sm mut" style="padding:0 8px 6px">الخط</div>'+FONTS.map(([k,n,d,ff])=>`<button class="fnt" role="menuitemradio" data-font="${k}" aria-pressed="${k===cf}" style="font-family:${ff}">${n}<small>${d}</small></button>`).join('')};draw();
  $('#palb').onclick=e=>{e.stopPropagation();FONTS.forEach(f=>loadFont(f[0]));const on=pop.classList.toggle('on');$('#palb').setAttribute('aria-expanded',on)};
- pop.onclick=e=>{const fb=e.target.closest('[data-font]');if(fb){setFont(fb.dataset.font);draw();return}const b=e.target.closest('[data-pal]');if(!b)return;document.documentElement.dataset.palette=b.dataset.pal;LS.set('palette',b.dataset.pal);draw()};
- document.addEventListener('click',e=>{if(!e.target.closest('.pal'))pop.classList.remove('on')});}
+ pop.onclick=e=>{const fb=e.target.closest('button[data-font]');if(fb){setFont(fb.dataset.font);draw();return}const b=e.target.closest('button[data-pal]');if(!b)return;document.documentElement.dataset.palette=b.dataset.pal;LS.set('palette',b.dataset.pal);draw()};
+ document.addEventListener('click',e=>{if(e.target.isConnected&&!e.target.closest('.pal'))pop.classList.remove('on')});}
 {const up=$('#upb');addEventListener('scroll',()=>up.classList.toggle('on',scrollY>700),{passive:true});up.onclick=()=>scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();if(view!=='home'&&view!=='laws')go('home');setTimeout(()=>$('#q').focus(),50)}});
 const setFs=d=>{const f=Math.max(14,Math.min(26,LS.get('fs',18)+d));LS.set('fs',f);$('#rtext').style.fontSize=f+'px'};
 $('#fsm').onclick=()=>setFs(-2);$('#fbg').onclick=()=>setFs(2);
 const artLink=()=>{const base=location.href.split('#')[0];return base+'#a-'+rk+'-'+ri};
-$('#rlink').onclick=async()=>{try{await navigator.clipboard.writeText(artLink());toast('انتسخ رابط المادة')}catch(e){toast('تعذّر النسخ')}};
+$('#rlink').onclick=async()=>{try{await navigator.clipboard.writeText(artLink());toast('نُسخ رابط المادة')}catch(e){toast('تعذّر النسخ')}};
 $('#rwa').onclick=()=>{const a=ART[rk][ri];const t=BY[rk].name+' - '+a[1]+'\n'+a[2].slice(0,600)+(a[2].length>600?'…':'')+'\n\nمن موقع مرجع';const u='https://wa.me/?text='+encodeURIComponent(t);const l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.append(l);l.click();l.remove()};
 
 // ---------- events
@@ -779,20 +779,20 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-a],[
  if(t.dataset.go){$('#q').value='';go(t.dataset.go);return}
  if(t.dataset.s){$('#q').value=t.dataset.s;renderResults();return}
  if(t.dataset.jump){const c=$('#ch-'+t.dataset.jump);c&&c.scrollIntoView({behavior:'smooth'});return}
- if(t.dataset.q&&quiz&&!quiz.done){quiz.done=true;quiz.pick=t.dataset.q;const sc=LS.get('quiz',{r:0,t:0});sc.t++;if(t.dataset.q===quiz.k){sc.r++;toast('صح! 🎉')}else toast('قريبة! الإجابة: '+BY[quiz.k].name);LS.set('quiz',sc);renderHome();return}
+ if(t.dataset.q&&quiz&&!quiz.done){quiz.done=true;quiz.pick=t.dataset.q;const sc=LS.get('quiz',{r:0,t:0});sc.t++;if(t.dataset.q===quiz.k){sc.r++;toast('إجابة صحيحة! 🎉')}else toast('إجابة غير صحيحة، والصواب: '+BY[quiz.k].name);LS.set('quiz',sc);renderHome();return}
  if(t.id==='nextq'){newQuiz();renderHome();$('#quiz').scrollIntoView({block:'nearest'});return}
  if(t.dataset.f){curFolder=t.dataset.f;renderSaved();return}
  if(t.id==='clr'){$('#q').value='';$('#v-results').hidden=true;showView(view==='law'?'law':view);route();return}
  if(t.id==='more'){shown+=40;renderResults();return}
  if(t.id==='renf'){$('#renform').hidden=false;$('#renv').focus();return}
  if(t.id==='delf'){$('#delconf').hidden=false;return}
- if(t.id==='delyes'){await store.deleteFolder(curFolder);curFolder='__all';renderSaved();toast('انحذف المجلد');return}
+ if(t.id==='delyes'){await store.deleteFolder(curFolder);curFolder='__all';renderSaved();toast('حُذف المجلد');return}
 });
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(f.id==='sf'){renderResults()}
  if(f.id==='lf'){filterLaw()}
  if(f.id==='askf'){ask($('#askq').value)}
- if(f.id==='nf'){const n=$('#nfn').value.trim();if(n&&!store.folders.includes(n)){store.folders.push(n);await store.saveFolders();curFolder=n;renderSaved();toast('انضاف المجلد')}}
+ if(f.id==='nf'){const n=$('#nfn').value.trim();if(n&&!store.folders.includes(n)){store.folders.push(n);await store.saveFolders();curFolder=n;renderSaved();toast('أُضيف المجلد')}}
  if(f.id==='renform'){const n=$('#renv').value.trim();if(n&&n!==curFolder&&!store.folders.includes(n)){await store.renameFolder(curFolder,n);curFolder=n;renderSaved()}}});
 let qt;$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(renderResults,180)});
 $('#qlaw').addEventListener('change',renderResults);
@@ -802,9 +802,9 @@ $('#rx').onclick=closeArt;$('#scrim').onclick=closeArt;
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('open'))return;if(e.key==='Escape')closeArt();if(e.target.matches('input,textarea,select'))return;if(e.key==='ArrowLeft'&&ri<ART[rk].length-1)openArt(rk,ri+1);if(e.key==='ArrowRight'&&ri>0)openArt(rk,ri-1)});
 $('#rprev').onclick=()=>openArt(rk,ri-1);$('#rnext').onclick=()=>openArt(rk,ri+1);
 $('#rsave').onclick=openSave;
-$('#sok').onclick=async()=>{const folder=$('#snewf').value.trim()||$('#sfold').value||'عام';await store.save(rk,ri,folder,$('#snote').value.trim());renderSavedCount();toast('انحفظت في «'+folder+'»');openArt(rk,ri,true);if(view==='saved')renderSaved();if(view==='law')document.querySelector(`.arow[data-a="${rk}:${ri}"]`)?.classList.add('saved')};
-$('#sdel').onclick=async()=>{await store.remove(rk,ri);renderSavedCount();toast('انشالت من المحفوظات');openArt(rk,ri,true);if(view==='saved')renderSaved();document.querySelector(`.arow[data-a="${rk}:${ri}"]`)?.classList.remove('saved')};
-$('#rcopy').onclick=async()=>{const a=ART[rk][ri];try{await navigator.clipboard.writeText(BY[rk].name+' - '+a[1]+'\n'+a[2]);toast('انتسخت المادة')}catch(e){toast('تعذّر النسخ')}};
+$('#sok').onclick=async()=>{const folder=$('#snewf').value.trim()||$('#sfold').value||'عام';await store.save(rk,ri,folder,$('#snote').value.trim());renderSavedCount();toast('حُفظت في «'+folder+'»');openArt(rk,ri,true);if(view==='saved')renderSaved();if(view==='law')document.querySelector(`.arow[data-a="${rk}:${ri}"]`)?.classList.add('saved')};
+$('#sdel').onclick=async()=>{await store.remove(rk,ri);renderSavedCount();toast('أُزيلت من المحفوظات');openArt(rk,ri,true);if(view==='saved')renderSaved();document.querySelector(`.arow[data-a="${rk}:${ri}"]`)?.classList.remove('saved')};
+$('#rcopy').onclick=async()=>{const a=ART[rk][ri];try{await navigator.clipboard.writeText(BY[rk].name+' - '+a[1]+'\n'+a[2]);toast('نُسخت المادة')}catch(e){toast('تعذّر النسخ')}};
 $('#quick').innerHTML=QUICK.map(q=>`<button class="chip" data-s="${esc(q)}">${esc(q)}</button>`).join('');
 window.addEventListener('hashchange',route);
 showView('home');
@@ -837,15 +837,15 @@ function autoFact(seed){const keys=LAWS.filter(l=>l.count>5).map(l=>l.key);for(l
 function renderDYK(step){const box=$('#dyk');if(!box||!LAWS.length)return;let n=LS.get('dyk',0);if(step)n++;else{n++;}LS.set('dyk',n);
  let f=null;if(n%3!==2){const F=FACTS[(n*5)%FACTS.length];const i=factIdx(F[1],F[2]);if(i>=0)f={t:F[0],k:F[1],i}}if(!f)f=autoFact(n);if(!f)return;
  const a=ART[f.k][f.i],L=BY[f.k];
- $('#dykb').innerHTML=`<div class="in"><p>${esc(f.t)}</p><div class="row"><span class="src">${esc(L.name)} · ${esc(a[1])}</span></div><div class="row" style="margin-top:8px"><button class="btn small ghost" id="dyko">اقرأ المادة <span class="arr">←</span></button><button class="linkb" id="dykn">معلومة ثانية</button></div></div>`;
+ $('#dykb').innerHTML=`<div class="in"><p>${esc(f.t)}</p><div class="row"><span class="src">${esc(L.name)} · ${esc(a[1])}</span></div><div class="row" style="margin-top:8px"><button class="btn small ghost" id="dyko">اقرأ المادة <span class="arr">←</span></button><button class="linkb" id="dykn">معلومة أخرى</button></div></div>`;
  box.hidden=false;$('#dyko').onclick=()=>openArt(f.k,f.i);$('#dykn').onclick=()=>renderDYK(true)}
 loadData().then(()=>renderDYK()).catch(()=>{$('#stats').innerHTML='<span>تعذّر تحميل المواد، حدّث الصفحة.</span>'});
 // ---------- Firebase: accounts, suggestions, admin
 const acct={user:null,admin:false,fb:null,mode:'in'};
 const FBV='https://www.gstatic.com/firebasejs/10.12.2/';
 const loadJs=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
-const FBERR={'auth/invalid-email':'الإيميل غير صحيح','auth/user-not-found':'ما فيه حساب بهذا الإيميل','auth/wrong-password':'كلمة المرور غير صحيحة','auth/invalid-credential':'الإيميل أو كلمة المرور غير صحيحة','auth/invalid-login-credentials':'الإيميل أو كلمة المرور غير صحيحة','auth/email-already-in-use':'هذا الإيميل عنده حساب، جرب «دخول»','auth/weak-password':'كلمة المرور قصيرة (6 أحرف على الأقل)','auth/too-many-requests':'محاولات كثيرة، انتظر شوي وجرب','auth/network-request-failed':'تأكد من الاتصال بالإنترنت'};
-const fbErr=e=>FBERR[e&&e.code]||'صار خطأ، جرب مرة ثانية';
+const FBERR={'auth/invalid-email':'البريد الإلكتروني غير صحيح','auth/user-not-found':'لا يوجد حساب بهذا البريد الإلكتروني','auth/wrong-password':'كلمة المرور غير صحيحة','auth/invalid-credential':'البريد الإلكتروني أو كلمة المرور غير صحيحة','auth/invalid-login-credentials':'البريد الإلكتروني أو كلمة المرور غير صحيحة','auth/email-already-in-use':'هذا البريد الإلكتروني مسجّل مسبقاً، جرّب «دخول»','auth/weak-password':'كلمة المرور قصيرة (6 أحرف على الأقل)','auth/too-many-requests':'محاولات كثيرة، انتظر قليلاً ثم حاول مجدداً','auth/network-request-failed':'تأكد من الاتصال بالإنترنت'};
+const fbErr=e=>FBERR[e&&e.code]||'حدث خطأ، حاول مرة أخرى';
 const tsNow=()=>firebase.firestore.FieldValue.serverTimestamp();
 function setAccMode(m){acct.mode=m;document.querySelectorAll('.mtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('#nameRow').hidden=m!=='up';$('#asub').textContent=m==='up'?'إنشاء الحساب':'دخول';$('#apass').autocomplete=m==='up'?'new-password':'current-password';$('#aerr').textContent=''}
 function openAcc(){const u=acct.user;$('#accOut').hidden=!!u;$('#accIn').hidden=!u;if(u){$('#accHi').textContent=u.displayName||'';$('#accMail').textContent=u.email;$('#agoAdm').hidden=!acct.admin}$('#accm').hidden=false;setTimeout(()=>(u?$('#agoSaved'):$('#aemail')).focus(),60)}
@@ -868,35 +868,35 @@ $('#accb').onclick=openAcc;$('#accx').onclick=closeAcc;$('#accm').addEventListen
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#accm').hidden)closeAcc();if(!$('#sugp').hidden)toggleSug(false)}});
 $('#accf').addEventListener('submit',async e=>{e.preventDefault();if(!acct.fb)return;const {auth,fs}=acct.fb;const em=$('#aemail').value.trim(),pw=$('#apass').value,btn=$('#asub');btn.disabled=true;$('#aerr').textContent='';
  try{if(acct.mode==='up'){const name=$('#aname').value.trim();const c=await auth.createUserWithEmailAndPassword(em,pw);if(name)await c.user.updateProfile({displayName:name});
-   await fs.collection('profiles').doc(c.user.uid).set({name,email:em,at:tsNow()},{merge:true}).catch(()=>{});$('#accn').textContent=name||em.split('@')[0];toast('أهلاً فيك في مرجع 🎉')}
+   await fs.collection('profiles').doc(c.user.uid).set({name,email:em,at:tsNow()},{merge:true}).catch(()=>{});$('#accn').textContent=name||em.split('@')[0];toast('أهلاً بك في مرجع 🎉')}
   else{await auth.signInWithEmailAndPassword(em,pw);toast('أهلاً من جديد')}
   $('#apass').value='';closeAcc()}catch(err){$('#aerr').textContent=fbErr(err)}btn.disabled=false});
-$('#aforgot').onclick=async()=>{const em=$('#aemail').value.trim();if(!em){$('#aerr').textContent='اكتب إيميلك أول';$('#aemail').focus();return}
- try{await acct.fb.auth.sendPasswordResetEmail(em);$('#aerr').textContent='';toast('أرسلنا رابط تغيير كلمة المرور لإيميلك')}catch(err){$('#aerr').textContent=fbErr(err)}};
+$('#aforgot').onclick=async()=>{const em=$('#aemail').value.trim();if(!em){$('#aerr').textContent='اكتب بريدك الإلكتروني أولاً';$('#aemail').focus();return}
+ try{await acct.fb.auth.sendPasswordResetEmail(em);$('#aerr').textContent='';toast('أرسلنا رابط تغيير كلمة المرور إلى بريدك الإلكتروني')}catch(err){$('#aerr').textContent=fbErr(err)}};
 $('#aout').onclick=async()=>{await acct.fb.auth.signOut();closeAcc();toast('تم تسجيل الخروج');if(view==='admin')go('home')};
 $('#agoSaved').onclick=()=>{closeAcc();go('saved')};$('#agoAdm').onclick=()=>{closeAcc();go('admin')};
 // suggestions bubble
 function toggleSug(on){on=on??$('#sugp').hidden;$('#sugp').hidden=!on;$('#sugb').setAttribute('aria-expanded',on);if(on){if(acct.user&&!$('#sgn').value)$('#sgn').value=acct.user.displayName||'';setTimeout(()=>$('#sgt').focus(),50)}}
 $('#sugb').onclick=()=>toggleSug();$('#sgx').onclick=()=>toggleSug(false);
-$('#sgok').onclick=async()=>{const t=$('#sgt').value.trim();if(t.length<3){toast('اكتب اقتراحك أول');$('#sgt').focus();return}if(!acct.fb)return;const b=$('#sgok');b.disabled=true;
+$('#sgok').onclick=async()=>{const t=$('#sgt').value.trim();if(t.length<3){toast('اكتب اقتراحك أولاً');$('#sgt').focus();return}if(!acct.fb)return;const b=$('#sgok');b.disabled=true;
  try{await acct.fb.fs.collection('suggestions').add({text:t.slice(0,1900),name:$('#sgn').value.trim().slice(0,80),contact:$('#sgc').value.trim().slice(0,120),uid:acct.user?acct.user.uid:'',page:location.hash.slice(0,80),at:tsNow(),status:'جديد'});
-  $('#sgt').value='';toggleSug(false);toast('وصل اقتراحك، شكراً لك 💛')}catch(e){toast('ما قدرنا نرسل الاقتراح، جرب بعد شوي')}b.disabled=false};
+  $('#sgt').value='';toggleSug(false);toast('وصل اقتراحك، شكراً لك 💛')}catch(e){toast('تعذّر إرسال الاقتراح، حاول بعد قليل')}b.disabled=false};
 // admin
 let ADM=[],admF='all';
 const fmtD=t=>{try{return t&&t.toDate?t.toDate().toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'short',year:'numeric'}):''}catch(e){return ''}};
-async function renderAdmin(){if(!acct.admin||!acct.fb)return;const {fs}=acct.fb;$('#admList').innerHTML='<p class="sm">جاري التحميل…</p>';
+async function renderAdmin(){if(!acct.admin||!acct.fb)return;const {fs}=acct.fb;$('#admList').innerHTML='<p class="sm">جارٍ التحميل…</p>';
  try{const [sg,pr]=await Promise.all([fs.collection('suggestions').orderBy('at','desc').limit(300).get(),fs.collection('profiles').get()]);
   ADM=sg.docs.map(d=>Object.assign({id:d.id},d.data()));const nw=ADM.filter(x=>x.status==='جديد').length;
   $('#admStat').innerHTML=`<span>👥 ${pr.size} مستخدم</span><span>💡 ${ADM.length} اقتراح</span><span>✨ ${nw} جديد</span>`;drawAdm()}
- catch(e){$('#admList').innerHTML='<p>تعذّر التحميل. تأكد أن قواعد Firestore فيها إيميلك كمديرة.</p>'}}
+ catch(e){$('#admList').innerHTML='<p>تعذّر التحميل. تأكد أن قواعد Firestore تتضمن بريدك الإلكتروني بصفتك مديرة.</p>'}}
 function drawAdm(){const L=ADM.filter(x=>admF==='all'||x.status===admF);
  $('#admList').innerHTML=L.length?L.map(x=>`<div class="sgi${x.status==='تم'?' done':''}" data-id="${esc(x.id)}"><p>${esc(x.text)}</p><div class="meta"><span class="st">${esc(x.status||'جديد')}</span>${x.name?`<span>${esc(x.name)}</span>`:''}${x.contact?`<span dir="ltr">${esc(x.contact)}</span>`:''}<span>${fmtD(x.at)}</span>
-  <select class="field" style="width:auto;min-height:34px;margin:0;padding:4px" data-st aria-label="الحالة">${['جديد','قيد الدراسة','تم'].map(o=>`<option${o===(x.status||'جديد')?' selected':''}>${o}</option>`).join('')}</select><button class="btn ghost small" data-delsg>حذف</button></div></div>`).join(''):'<p class="sm">ما فيه مقترحات هنا.</p>'}
+  <select class="field" style="width:auto;min-height:34px;margin:0;padding:4px" data-st aria-label="الحالة">${['جديد','قيد الدراسة','تم'].map(o=>`<option${o===(x.status||'جديد')?' selected':''}>${o}</option>`).join('')}</select><button class="btn ghost small" data-delsg>حذف</button></div></div>`).join(''):'<p class="sm">لا توجد مقترحات هنا.</p>'}
 $('#v-admin').addEventListener('change',async e=>{if(!e.target.matches('[data-st]'))return;const id=e.target.closest('.sgi').dataset.id;const st=e.target.value;try{await acct.fb.fs.collection('suggestions').doc(id).update({status:st});ADM.find(x=>x.id===id).status=st;drawAdm();toast('تم التحديث')}catch(err){toast('تعذّر التحديث')}});
 $('#v-admin').addEventListener('click',async e=>{const f=e.target.closest('[data-af]');if(f){admF=f.dataset.af;document.querySelectorAll('[data-af]').forEach(c=>c.setAttribute('aria-pressed',c===f));drawAdm();return}
  if(e.target.id==='admRef'){renderAdmin();return}
- if(e.target.matches('[data-delsg]')){const id=e.target.closest('.sgi').dataset.id;if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='متأكد؟';return}
-  try{await acct.fb.fs.collection('suggestions').doc(id).delete();ADM=ADM.filter(x=>x.id!==id);drawAdm();toast('انحذف')}catch(err){toast('تعذّر الحذف')}}});
+ if(e.target.matches('[data-delsg]')){const id=e.target.closest('.sgi').dataset.id;if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='هل أنت متأكد؟';return}
+  try{await acct.fb.fs.collection('suggestions').doc(id).delete();ADM=ADM.filter(x=>x.id!==id);drawAdm();toast('حُذف')}catch(err){toast('تعذّر الحذف')}}});
 initFB();
 store.init();
 }
